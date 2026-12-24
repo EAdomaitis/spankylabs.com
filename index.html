@@ -42,7 +42,7 @@ nav a.cta{background:var(--ink);color:#000;padding:10px 16px}
 .badge{width:min(300px,70vw);margin:0 auto 8px;position:relative;aspect-ratio:1.155}
 .badge svg{position:absolute;inset:0;width:100%;height:100%}
 .badge img{position:absolute;left:50%;bottom:9%;height:82%;transform:translateX(-50%)}
-@media(prefers-reduced-motion:no-preference){.badge img{animation:hop .58s ease-out infinite}@keyframes hop{0%{transform:translate(-50%,-10px)}40%{transform:translate(-50%,0)}}}
+@media(prefers-reduced-motion:no-preference){.badge img{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}}
 .hero p{margin-inline:auto;color:#d8d8d8;font-size:19px}
 .clock{display:inline-grid;grid-auto-flow:column;gap:10px;margin:22px auto 4px;background:#000}
 .clock div{border:3px solid var(--ink);padding:8px 10px;min-width:74px}
@@ -101,10 +101,10 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
     <img src="pg_wave.webp" alt="Cute PseudoGod waving">
   </div>
   <h1>Captain your own ship</h1>
-  <p>One post per person, ever: the thing you built with AI that makes the most people's lives better. Everyone else votes with a single dollar, and the ideas that help the most people rise to the top.</p>
+  <p>One post per person, ever: the thing you built with AI that makes the most people's lives better. Everyone else votes with dollars: every $1 is one vote, donated straight to the builder. The ideas people believe in most rise to the top.</p>
   <div class="clock" id="clock" role="timer" aria-live="off"><div><b id="cd-d">0</b><small>days</small></div><div><b id="cd-h">0</b><small>hours</small></div><div><b id="cd-m">0</b><small>min</small></div></div>
   <p class="due" id="due">Posting closes for good at the end of 2026. After that, the harbor becomes a permanent record of humanity's best ideas. Talk it over with your family this Christmas: how could you make the world better?</p>
-  <ul class="rules"><li class="cut">Due Dec 31, 2026</li><li class="cut">1 post per person, ever</li><li class="cut">$1 per vote</li><li class="cut">Ranked by people, not dollars</li><li class="cut">Made with AI, so open source</li></ul>
+  <ul class="rules"><li class="cut">Due Dec 31, 2026</li><li class="cut">1 post per person, ever</li><li class="cut">$1 = 1 vote</li><li class="cut">Votes go to the builder</li><li class="cut">Voting runs through 2027</li><li class="cut">Made with AI, so open source</li></ul>
   <svg class="ship" viewBox="0 0 620 360" role="img" aria-label="Line-art ship crewed by four little robot agents">
     <g fill="none" stroke="#fff" stroke-linejoin="round">
       <path d="M10 250 h600 l-70 80 h-460z" fill="#000" stroke-width="6"/>
@@ -126,10 +126,9 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
 
 <section class="band" id="harbor"><div class="wrap">
   <div class="head">
-    <div><h2>The harbor</h2><p style="margin:0">Ranked by how many different people backed each one.</p></div>
-    <div class="wallet cut">Your votes left <b id="left">5</b></div>
+    <div><h2>The harbor</h2><p style="margin:0">Ranked by votes. Every $1 donated is one vote.</p></div>
   </div>
-  <p class="demo" id="pay-note">Each person gets five $1 votes. Paid backing through Stripe is switching on soon; until then the harbor counts posts only.</p>
+  <p class="demo" id="pay-note">Voting opens soon through Stripe and runs through December 31, 2027. Give as many votes as you like, to whichever ideas you think will do the most for humanity.</p>
   <div class="list" id="list"><div class="frame empty"><b>Loading the harbor…</b></div></div>
 </div></section>
 
@@ -137,7 +136,7 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
 
 <section class="band" id="post"><div class="wrap">
   <h2 id="formTitle">Post your one thing</h2>
-  <p>One post per person, ever. The door closes for good at midnight on December 31, 2026 (Central time), and no one can post again. Eric built everything in his video in a week, so you have time. Make it count: what did you build with AI, and whose life gets better?</p>
+  <p>One post per person, ever, and it's final: once you launch it, it can't be edited. The door closes for good at midnight on December 31, 2026 (Central time). Eric built everything in his video in a week, so you have time. Make it count: what did you build with AI, and whose life gets better?</p>
   <form id="signin" class="frame">
     <p style="margin:0">Sign in to post. <small>One tap with Google. No password to make or remember.</small></p>
     <div class="row"><button class="give cut" type="submit" id="s-go">Sign in with Google</button><span class="status" id="s-status"></span></div>
@@ -150,6 +149,7 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
     <label for="f-helps">Who it helps<input id="f-helps" maxlength="80" required placeholder="Kids without a tutor"></label>
     <label for="f-source">Where the source lives <small>Required: made with AI, so it's open source. A GitHub link or similar, starting with https://</small><input id="f-source" type="url" required placeholder="https://github.com/…"></label>
     <label for="f-link">Link to try it <small>Optional, starting with https://</small><input id="f-link" type="url" placeholder="https://"></label>
+    <label style="display:flex;gap:10px;align-items:start;font-weight:400"><input id="f-final" type="checkbox" required style="width:22px;height:22px;margin:2px 0 0;flex:none"> I understand my post is final. I can't edit it or post again.</label>
     <div class="row"><button class="give cut" type="submit" id="f-save">Launch my ship</button><span class="status" id="f-status"></span></div>
   </form>
 </div></section>
@@ -158,10 +158,10 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
   <h2>How the money works</h2>
   <p>Every $1 vote reaches the builder as a full dollar. Prices include the payment costs, shown side by side: $1.34 per vote by card, or $1.01 when you pay by bank. Want to help keep the site running? One tap adds $1 for Spanky.</p>
   <div class="steps">
-    <div class="step frame"><b>1</b><h3>Post before 2026 ends</h3><p>Sign in and launch your one ship by December 31. You can edit it until then. After that it's locked in the permanent record.</p></div>
-    <div class="step frame"><b>2</b><h3>Back it with $1</h3><p>Pick up to five ships. Every vote reaches its builder as a full dollar.</p></div>
+    <div class="step frame"><b>1</b><h3>Post before 2026 ends</h3><p>Sign in and launch your one ship by December 31, 2026. It's final the moment you launch it, so take your time and get it right.</p></div>
+    <div class="step frame"><b>2</b><h3>Vote with dollars</h3><p>Every $1 is one vote, and it reaches the builder as a full dollar. Give as many as you like to the ideas you believe in.</p></div>
     <div class="step frame"><b>3</b><h3>Pay by bank or card</h3><p>Paying by bank costs almost nothing, so it's cheaper: $1.01 a vote, or $1.34 by card. You see the full price before you pay.</p></div>
-    <div class="step frame next"><b>4</b><h3>One person, one vote</h3><p>The harbor ranks by how many different people backed a project, so nobody can buy the top spot.</p></div>
+    <div class="step frame next"><b>4</b><h3>Voting runs all of 2027</h3><p>Posting closes when 2026 ends. Voting stays open through December 31, 2027, then the final ranking is locked in.</p></div>
   </div>
 </div></section>
 </main>
@@ -193,7 +193,6 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
   const ro = new ResizeObserver(drawCircuit); ro.observe(document.documentElement);
 
   const Y = 2026;   // the one and only posting window
-  const LIMIT = 5;
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safe = u => /^https:\/\//i.test(u || '') ? u : '';
@@ -212,7 +211,6 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
   }
 
   function render() {
-    $('left').textContent = Math.max(0, LIMIT - mine.length);
     if (!sb) { $('list').innerHTML = '<div class="frame empty"><b>The harbor is offline</b>Try again in a minute.</div>'; return; }
     if (!list.length) { $('list').innerHTML = '<div class="frame empty"><b>The harbor is empty this year</b>Be the first ship out. <a href="#post">Post your one thing</a>.</div>'; return; }
     $('list').innerHTML = list.map((p, i) => {
@@ -222,13 +220,13 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
         <h3>${esc(p.title)}</h3><p class="by">by ${esc(p.name)}</p>
         <p>${esc(p.what)}</p><p class="helps">Helps: ${esc(p.helps)}</p>
         <div class="links">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Try it</a>` : ''}${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">Source code</a>` : ''}</div>
-      </div><div class="back"><div class="count">${p.backers || 0}<small>backers</small></div>
-        <button class="give cut${on ? ' on' : ''}" disabled title="Paid backing opens soon">${self ? 'Your ship' : on ? 'Backed ✓' : '$1 soon'}</button></div></article>`;
+      </div><div class="back"><div class="count">${p.votes || 0}<small>${p.votes === 1 ? 'vote' : 'votes'} · ${p.backers || 0} ${p.backers === 1 ? 'backer' : 'backers'}</small></div>
+        <button class="give cut${on ? ' on' : ''}" disabled title="Voting opens soon">${self ? 'Your ship' : on ? 'Backed ✓' : 'Vote soon'}</button></div></article>`;
     }).join('');
   }
 
   async function load() {
-    const { data, error } = await sb.from('harbor').select('*').eq('year', Y).order('backers', { ascending: false }).order('created_at').limit(50);
+    const { data, error } = await sb.from('harbor').select('*').eq('year', Y).order('votes', { ascending: false }).order('created_at').limit(50);
     if (error) { $('list').innerHTML = '<div class="frame empty"><b>The harbor is slow to load</b>Refresh in a moment.</div>'; return; }
     list = data || [];
     if (me) { const v = await sb.from('votes').select('post_user').eq('year', Y); mine = (v.data || []).map(r => r.post_user); }
@@ -241,10 +239,14 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
     if (!user) return;
     $('who').textContent = user.email;
     const { data } = await sb.from('posts').select('*').eq('user_id', user.id).eq('year', Y).maybeSingle();
-    if (data) {
-      $('formTitle').textContent = `Your ${Y} ship`; $('f-save').textContent = 'Update my ship';
-      for (const k of ['name', 'title', 'what', 'helps', 'source', 'link']) $('f-' + k).value = data[k] || '';
-    }
+    if (data) launched(data);
+  }
+
+  function launched(p) {
+    $('formTitle').textContent = 'Your ship is launched';
+    for (const k of ['name', 'title', 'what', 'helps', 'source', 'link']) { $('f-' + k).value = p[k] || ''; $('f-' + k).readOnly = true; }
+    $('f-final').closest('label').hidden = true; $('f-save').hidden = true;
+    $('f-status').textContent = 'Posts are final. Yours is in the permanent record.';
   }
 
   $('signin').addEventListener('submit', async e => {
@@ -264,13 +266,12 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
     const v = id => $(id).value.trim();
     if (!safe(v('f-source'))) { $('f-status').textContent = 'The source link must start with https://'; return; }
     if (v('f-link') && !safe(v('f-link'))) { $('f-status').textContent = 'Links must start with https://'; return; }
+    if (!$('f-final').checked) { $('f-status').textContent = 'Tick the box to confirm your post is final.'; return; }
     $('f-save').disabled = true; $('f-status').textContent = 'Launching…';
     const row = { user_id: me.id, year: Y, name: v('f-name'), title: v('f-title'), what: v('f-what'), helps: v('f-helps'), source: v('f-source'), link: v('f-link') };
-    const old = $('f-save').textContent.startsWith('Update');
-    const { error } = await sb.from('posts').upsert(row, { onConflict: 'user_id,year' });
-    $('f-status').textContent = error ? 'That did not save. Try again.' : old ? 'Your ship is updated.' : 'Your ship is in the harbor.';
-    if (!error) { $('formTitle').textContent = `Your ${Y} ship`; $('f-save').textContent = 'Update my ship'; load(); }
-    $('f-save').disabled = false;
+    const { error } = await sb.from('posts').insert(row);
+    if (error) { $('f-status').textContent = error.code === '23505' ? 'You already launched your one ship.' : 'That did not save. Try again.'; $('f-save').disabled = false; return; }
+    launched(row); load();
   });
 
   tick(); setInterval(tick, 30000);
