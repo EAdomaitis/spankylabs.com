@@ -41,7 +41,7 @@
     const ms = Math.max(0, DUE - Date.now());
     $('cd-d').textContent = Math.floor(ms / 864e5); $('cd-h').textContent = Math.floor(ms / 36e5) % 24; $('cd-m').textContent = Math.floor(ms / 6e4) % 60;
     if (!open()) {
-      $('due').textContent = "Posting closed for good on December 31, 2026. Humanity's Best Ideas is now a permanent record. Voting stays open through 2027.";
+      $('due').textContent = "Posting closed for good on December 31, 2026. Humanity's Best Ideas is now a permanent record. Voting stays open indefinitely.";
       for (const f of ['form', 'signin']) for (const el of $(f).elements) el.disabled = true;
       $('f-status').textContent = 'Posting closed for good at midnight on December 31, 2026.';
     }
