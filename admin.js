@@ -33,5 +33,22 @@
     if (error) { alert('Did not save: ' + error.message); b.disabled = false; return; }
     load();
   });
-  load();
+
+  async function loadImps() {
+    const { data, error } = await sb.rpc('admin_improvements');
+    if (error) { $('imsg').textContent = 'Could not load: ' + error.message; return; }
+    $('imsg').textContent = data.length ? `${data.length} reported suggestion(s).` : 'No reported suggestions.';
+    $('iqueue').innerHTML = data.map(i => `<div class="card${i.hidden ? ' hid' : ''}" data-i="${i.id}">
+      <span class="meta">On "${esc(i.post_title)}" · by ${esc(i.name)} · ${i.reports} report(s): ${esc(i.reasons)}${i.hidden ? ' · HIDDEN' : ''}</span>
+      <p>${esc(i.body)}</p>
+      <button class="warn" data-iact="hide">Hide</button><button data-iact="show">Show it</button></div>`).join('');
+  }
+  $('iqueue').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-iact]'); if (!b) return;
+    b.disabled = true;
+    const { error } = await sb.from('improvements').update({ hidden: b.dataset.iact === 'hide' }).eq('id', Number(b.closest('.card').dataset.i));
+    if (error) { alert('Did not save: ' + error.message); b.disabled = false; return; }
+    loadImps();
+  });
+  load(); loadImps();
 })();
