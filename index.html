@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://auth.spankylabs.com wss://auth.spankylabs.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>SpankyLabs: Captain Your Own Ship</title>
 <meta name="description" content="Post the one thing you built with AI that makes people's lives better. Back the best ideas with $1. Ideas due by the end of 2026.">
 <meta property="og:title" content="SpankyLabs: Captain Your Own Ship">
@@ -98,6 +100,9 @@ textarea{min-height:96px;resize:vertical}
 .step.next b{background:#000;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
 footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:15px}
 @media(max-width:820px){.spot .wrap{grid-template-columns:minmax(0,1fr)}.post{grid-template-columns:44px minmax(0,1fr)}.back{grid-column:1/-1;grid-auto-flow:column;justify-content:space-between;align-items:center}.rank{font-size:30px}}
+.report{background:none;color:var(--dim);font-weight:400;font-size:14px;min-height:32px;padding:0;text-decoration:underline}
+.rep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.rep select{font:inherit;font-size:15px;background:#000;color:var(--ink);border:2px solid var(--ink);padding:6px}
 </style>
 </head>
 <body>
@@ -163,7 +168,7 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
     <label for="f-helps">Who it helps<input id="f-helps" maxlength="80" required placeholder="Kids without a tutor"></label>
     <label for="f-source">Where the full plan lives <small>Required, and open to everyone: a GitHub repo, a public doc, anything starting with https://</small><input id="f-source" type="url" required placeholder="https://github.com/…"></label>
     <label for="f-link">Link to try it <small>Optional, starting with https://</small><input id="f-link" type="url" placeholder="https://"></label>
-    <label style="display:flex;gap:10px;align-items:start;font-weight:400"><input id="f-final" type="checkbox" required style="width:22px;height:22px;margin:2px 0 0;flex:none"> I understand my post is final. I can't edit it or post again.</label>
+    <label style="display:flex;gap:10px;align-items:start;font-weight:400"><input id="f-final" type="checkbox" required style="width:22px;height:22px;margin:2px 0 0;flex:none"> I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Rules</a>, and I understand my post is final. I can't edit it or post again.</label>
     <div class="row"><button class="give cut" type="submit" id="f-save">Post my idea</button><span class="status" id="f-status"></span></div>
   </form>
 </div></section>
@@ -179,135 +184,9 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
   </div>
 </div></section>
 </main>
-<footer class="band"><div class="wrap">Anything made with AI is built on humanity's collective knowledge, so it should be open source. How To Train Your A.I., by The One The Only PseudoGod. · <a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="https://github.com/EAdomaitis/spankylabs.com" style="color:inherit" rel="noopener">Code (AGPL-3.0)</a> · Brand and art © 2026 SpankyLabs</div></footer>
+<footer class="band"><div class="wrap">Anything made with AI is built on humanity's collective knowledge, so it should be open source. How To Train Your A.I., by The One The Only PseudoGod. · <a href="/terms.html" style="color:inherit">Terms and Rules</a> · <a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="https://github.com/EAdomaitis/spankylabs.com" style="color:inherit" rel="noopener">Code (AGPL-3.0)</a> · Brand and art © 2026 SpankyLabs</div></footer>
 
-<script>
-{
-  // circuit-board traces around the page, like the video
-  const svg = document.getElementById('circuit');
-  function drawCircuit() {
-    const w = innerWidth, h = innerHeight;
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const dirs = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
-    let out = '';
-    const n = Math.round(w * h / 9000);
-    for (let i = 0; i < n; i++) {
-      let x = Math.round(rnd() * w / 30) * 30, y = Math.round(rnd() * h / 30) * 30;
-      let d = `M${x} ${y}`;
-      const k = 2 + Math.floor(rnd() * 4);
-      for (let j = 0; j < k; j++) { const [dx, dy] = dirs[Math.floor(rnd() * 8)]; const l = 40 + Math.floor(rnd() * 9) * 20; x += dx * l; y += dy * l; d += ` L${x} ${y}`; }
-      const wdt = [1.5, 1.5, 2, 3][Math.floor(rnd() * 4)];
-      out += `<path d="${d}" fill="none" stroke="#5c5c5c" stroke-width="${wdt}" stroke-linejoin="round"/>`;
-      out += rnd() < .5 ? `<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#7a7a7a" stroke-width="2"/>` : `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" fill="#7a7a7a"/>`;
-    }
-    svg.innerHTML = out;
-  }
-  drawCircuit();
-  const ro = new ResizeObserver(drawCircuit); ro.observe(document.documentElement);
-
-  const Y = 2026;   // the one and only posting window
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const safe = u => /^https:\/\//i.test(u || '') ? u : '';
-  const DUE = Date.UTC(Y + 1, 0, 1, 6);   // midnight Dec 31 -> Jan 1, US Central
-  const open = () => Date.now() < DUE;
-  let sb = null, me = null, list = [], mine = [];
-
-  function tick() {
-    const ms = Math.max(0, DUE - Date.now());
-    $('cd-d').textContent = Math.floor(ms / 864e5); $('cd-h').textContent = Math.floor(ms / 36e5) % 24; $('cd-m').textContent = Math.floor(ms / 6e4) % 60;
-    if (!open()) {
-      $('due').textContent = 'Posting closed for good on December 31, 2026. Humanity\'s Best Ideas is now a permanent record. Voting stays open through 2027.';
-      for (const f of ['form', 'signin']) for (const el of $(f).elements) el.disabled = true;
-      $('f-status').textContent = 'Posting closed for good at midnight on December 31, 2026.';
-    }
-  }
-
-  function render() {
-    if (!sb) { $('list').innerHTML = '<div class="frame empty"><b>The ideas are offline</b>Try again in a minute.</div>'; return; }
-    if (!list.length) { $('list').innerHTML = '<div class="frame empty"><b>No ideas yet</b>Be the first. <a href="#post">Post your one thing</a>.</div>'; return; }
-    $('list').innerHTML = list.map((p, i) => {
-      const self = me && p.user_id === me.id, on = mine.includes(p.user_id);
-      const link = safe(p.link), src = safe(p.source);
-      return `<article class="post frame"><div class="rank">${i + 1}</div><div>
-        <h3>${esc(p.title)}</h3><p class="by">by ${esc(p.name)}</p>
-        <p>${esc(p.what)}</p><p class="helps">Helps: ${esc(p.helps)}</p>
-        <div class="links">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Try it</a>` : ''}${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">Source code</a>` : ''}</div>
-      </div><div class="back"><div class="count">${p.votes || 0}<small>${p.votes === 1 ? 'vote' : 'votes'} · ${p.backers || 0} ${p.backers === 1 ? 'backer' : 'backers'}</small></div>
-        <button class="give cut${on ? ' on' : ''}" disabled title="Voting opens soon">${self ? 'Your idea' : on ? 'Backed ✓' : 'Vote soon'}</button></div></article>`;
-    }).join('');
-  }
-
-  async function load() {
-    const { data, error } = await sb.from('harbor').select('*').eq('year', Y).order('votes', { ascending: false }).order('created_at').limit(50);
-    if (error) { $('list').innerHTML = '<div class="frame empty"><b>The ideas are slow to load</b>Refresh in a moment.</div>'; return; }
-    list = data || [];
-    if (me) { const v = await sb.from('votes').select('post_user').eq('year', Y); mine = (v.data || []).map(r => r.post_user); }
-    render();
-  }
-
-  async function signedIn(user) {
-    me = user;
-    $('signin').hidden = !!user; $('form').hidden = !user;
-    $('nav-in').hidden = !!user; $('nav-me').hidden = !user;
-    if (!user) return;
-    const md = user.user_metadata || {};
-    $('nav-name').textContent = (md.full_name || md.name || user.email || '').split(' ')[0] || 'Signed in';
-    if (sessionStorage.getItem('goPost')) { sessionStorage.removeItem('goPost'); setTimeout(() => $('post').scrollIntoView({ behavior: 'smooth' }), 300); }
-    $('who').textContent = user.email;
-    const { data } = await sb.from('posts').select('*').eq('user_id', user.id).eq('year', Y).maybeSingle();
-    if (data) launched(data);
-  }
-
-  function launched(p) {
-    $('formTitle').textContent = 'Your idea is posted';
-    for (const k of ['name', 'title', 'what', 'helps', 'source', 'link']) { $('f-' + k).value = p[k] || ''; $('f-' + k).readOnly = true; }
-    $('f-final').closest('label').hidden = true; $('f-save').hidden = true;
-    $('f-status').textContent = 'Posts are final. Yours is in the permanent record.';
-  }
-
-  async function google(statusEl) {
-    if (!sb) return;
-    if (statusEl) statusEl.textContent = 'Opening Google…';
-    sessionStorage.setItem('goPost', '1');
-    const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } });
-    if (error && statusEl) statusEl.textContent = 'Google sign-in did not start. Try again.';
-  }
-  $('signin').addEventListener('submit', e => { e.preventDefault(); google($('s-status')); });
-  $('nav-in').addEventListener('click', () => google(null));
-  $('nav-out').addEventListener('click', async e => { e.preventDefault(); await sb.auth.signOut(); location.href = '/'; });
-
-  $('signout').addEventListener('click', async e => { e.preventDefault(); await sb.auth.signOut(); location.hash = '#post'; location.reload(); });
-
-  $('form').addEventListener('submit', async e => {
-    e.preventDefault();
-    if (!open()) { tick(); return; }
-    if (!me) return;
-    const v = id => $(id).value.trim();
-    if (!safe(v('f-source'))) { $('f-status').textContent = 'The source link must start with https://'; return; }
-    if (v('f-link') && !safe(v('f-link'))) { $('f-status').textContent = 'Links must start with https://'; return; }
-    if (!$('f-final').checked) { $('f-status').textContent = 'Tick the box to confirm your post is final.'; return; }
-    $('f-save').disabled = true; $('f-status').textContent = 'Posting…';
-    const row = { user_id: me.id, year: Y, name: v('f-name'), title: v('f-title'), what: v('f-what'), helps: v('f-helps'), source: v('f-source'), link: v('f-link') };
-    const { error } = await sb.from('posts').insert(row);
-    if (error) { $('f-status').textContent = error.code === '23505' ? 'You already posted your one idea.' : 'That did not save. Try again.'; $('f-save').disabled = false; return; }
-    launched(row); load();
-  });
-
-  tick(); setInterval(tick, 30000);
-  (async () => {
-    try {
-      const cfg = await (await fetch('config.json', { cache: 'no-store' })).json();
-      const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-      sb = createClient(cfg.url, cfg.anonKey, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
-    } catch (e) { render(); return; }
-    const { data: { session } } = await sb.auth.getSession();
-    await signedIn(session?.user || null);
-    sb.auth.onAuthStateChange((_ev, s) => { if ((s?.user?.id || null) !== (me?.id || null)) signedIn(s?.user || null).then(load); });
-    load();
-  })();
-}
-</script>
+<script src="vendor/supabase-2.121.0.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p"></script>
+<script src="app.js"></script>
 </body>
 </html>
