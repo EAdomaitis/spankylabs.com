@@ -137,10 +137,10 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
 
 <section class="band" id="post"><div class="wrap">
   <h2 id="formTitle">Post your one thing</h2>
-  <p>One post per person, ever. The door closes for good at midnight on December 31, 2026 (Eastern time), and no one can post again. Eric built everything in his video in a week, so you have time. Make it count: what did you build with AI, and whose life gets better?</p>
+  <p>One post per person, ever. The door closes for good at midnight on December 31, 2026 (Central time), and no one can post again. Eric built everything in his video in a week, so you have time. Make it count: what did you build with AI, and whose life gets better?</p>
   <form id="signin" class="frame">
-    <label for="s-email">Sign in with your email <small>We email you a sign-in link. No password.</small><input id="s-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-    <div class="row"><button class="give cut" type="submit" id="s-go">Email me a link</button><span class="status" id="s-status"></span></div>
+    <p style="margin:0">Sign in to post. <small>One tap with Google. No password to make or remember.</small></p>
+    <div class="row"><button class="give cut" type="submit" id="s-go">Sign in with Google</button><span class="status" id="s-status"></span></div>
   </form>
   <form id="form" class="frame" hidden>
     <p class="demo" style="margin:0">Signed in as <b id="who"></b> · <a href="#" id="signout">Sign out</a></p>
@@ -197,7 +197,7 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safe = u => /^https:\/\//i.test(u || '') ? u : '';
-  const DUE = Date.UTC(Y + 1, 0, 1, 5);   // midnight Dec 31 -> Jan 1, US Eastern
+  const DUE = Date.UTC(Y + 1, 0, 1, 6);   // midnight Dec 31 -> Jan 1, US Central
   const open = () => Date.now() < DUE;
   let sb = null, me = null, list = [], mine = [];
 
@@ -250,10 +250,9 @@ footer{border-top:3px solid var(--ink);background:#000;color:#cfcfcf;font-size:1
   $('signin').addEventListener('submit', async e => {
     e.preventDefault();
     if (!sb) return;
-    $('s-go').disabled = true; $('s-status').textContent = 'Sending…';
-    const { error } = await sb.auth.signInWithOtp({ email: $('s-email').value.trim(), options: { emailRedirectTo: location.origin + '/#post' } });
-    $('s-status').textContent = error ? 'That did not send. Check the address and try again.' : 'Check your email for the sign-in link.';
-    $('s-go').disabled = false;
+    $('s-go').disabled = true; $('s-status').textContent = 'Opening Google…';
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/#post' } });
+    if (error) { $('s-status').textContent = 'Google sign-in did not start. Try again.'; $('s-go').disabled = false; }
   });
 
   $('signout').addEventListener('click', async e => { e.preventDefault(); await sb.auth.signOut(); location.hash = '#post'; location.reload(); });
