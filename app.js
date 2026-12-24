@@ -280,6 +280,7 @@
   });
 
   tick(); setInterval(tick, 30000);
+  window.slTrack && window.slTrack('home');
   (async () => {
     try {
       const cfg = await (await fetch('config.json', { cache: 'no-store' })).json();

@@ -50,5 +50,13 @@
     if (error) { alert('Did not save: ' + error.message); b.disabled = false; return; }
     loadImps();
   });
-  load(); loadImps();
+  async function loadVisits() {
+    const { data, error } = await sb.rpc('admin_visits', { p_days: 30 });
+    if (error) { $('vmsg').textContent = 'Could not load: ' + error.message; return; }
+    $('vmsg').textContent = data.length ? '' : 'No visits counted yet.';
+    const td = 'style="border-bottom:1px solid #555;padding:6px 10px;text-align:left"';
+    $('visits').innerHTML = data.length ? `<tr><th ${td}>Source</th><th ${td}>Homepage</th><th ${td}>Play page</th><th ${td}>Started the game</th></tr>` +
+      data.map(r => `<tr><td ${td}>${esc(r.ref)}</td><td ${td}>${r.home}</td><td ${td}>${r.play}</td><td ${td}>${r.game_start}</td></tr>`).join('') : '';
+  }
+  load(); loadImps(); loadVisits();
 })();
