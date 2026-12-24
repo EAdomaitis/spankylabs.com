@@ -146,6 +146,7 @@
   (async () => {
     try {
       const cfg = await (await fetch('config.json', { cache: 'no-store' })).json();
+      const fv = safe(cfg.fullVideo); if (fv) { $('full-video').href = fv; $('full-video').hidden = false; }
       sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
     } catch (e) { render(); return; }
     const { data: { session } } = await sb.auth.getSession();

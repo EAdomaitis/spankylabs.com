@@ -1,6 +1,6 @@
 # spankylabs.com
 
-Captain your own ship: spend 7 days working with AI on an open source plan to make the world better, and post it. Everyone votes with their money, $1 per vote, and the people decide which projects get funded. Posts close for good at the end of 2026; voting runs through 2027.
+Help save humanity: spend 7 days working with AI on an open source plan to make the world better, and post it. Everyone votes with their money, $1 per vote, and the people decide which projects get funded. Posts close for good at the end of 2026; voting runs through 2027.
 
 Anything made with AI is built on humanity's collective knowledge, so this site is open source too.
 
