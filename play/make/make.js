@@ -39,7 +39,7 @@
       return;
     }
     try { localStorage.setItem('bipolar-paste', JSON.stringify(level)); }
-    catch { tell('Your browser did not allow this. In the game, pick Build, then Add a level from a code.'); return; }
+    catch { tell('Your browser did not allow this. In the game, pick Build, then Paste a level or a code.'); return; }
     location.href = '/play/game/index.html?paste=1';
   });
   $('copy').addEventListener('click', async () => {
