@@ -75,14 +75,18 @@ textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid va
     </div></li>
     <li><div>
       <h2>Give it to your AI</h2>
-      <p><b>Copy and open Claude</b> copies your request with the whole level guide, and opens a new chat. Paste it there and press Send. Claude answers with the level as a block of text. You need a Claude account, and a free one can work.</p>
+      <p><b>Copy and open Claude</b> copies your request with the whole level guide, and opens a new chat. Paste it there and press Send, then come back here. Claude answers with the level as a block of text. You need a Claude account, and a free one can work.</p>
       <p><b>Only copy</b> does the same for any other AI: paste it into a chat and send it.</p>
       <div class="row"><button class="cta cut" id="claude" type="button">Copy and open Claude</button><button class="cta cut alt" id="copy" type="button">Only copy</button></div>
       <p class="said" id="said" role="status"></p>
     </div></li>
     <li><div>
-      <h2>Put it in the game</h2>
-      <p>Copy the whole block of text the AI wrote. It is the level itself: floors, enemies and where everything goes. In <a href="/play/">Bipolar</a>, pick Build, then Add a level from a code, and paste it. If a jump is impossible or something looks off, change it in the editor, or tell your AI what went wrong and paste the new one.</p>
+      <h2>Paste it here and play</h2>
+      <p>The block of text your AI wrote is the level itself: floors, enemies and where everything goes. Copy all of it, paste it here, and press Play it.</p>
+      <textarea id="level" aria-label="The level your AI wrote" placeholder='{"name": "MY LEVEL", ...' spellcheck="false"></textarea>
+      <div class="row"><button class="cta cut" id="play" type="button">▶ Play it</button></div>
+      <p class="said" id="played" role="status"></p>
+      <p>Already in the game? Pick Build, then Add a level from a code, and paste it there. If a jump is impossible or something looks off, change it in the editor, or tell your AI what went wrong and paste the new one.</p>
     </div></li>
     <li><div>
       <h2>Beat it, then share it</h2>

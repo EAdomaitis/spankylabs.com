@@ -1,8 +1,8 @@
 # How to build a Bipolar level
 
-This guide is for an AI that has been asked to make a level for Bipolar, a free 2D platformer by SpankyLabs. A level is one JSON object. The player pastes it into the game (Build > Add a level from a code), plays it, and can share it once they have beaten it.
+This guide is for an AI that has been asked to make a level for Bipolar, a free 2D platformer by SpankyLabs. A level is one JSON object. The player pastes it at spankylabs.com/play/make, or in the game (Build > Add a level from a code), plays it, and can share it once they have beaten it.
 
-**What to give back:** only the JSON, in one code block. No comments inside it. Use double quotes. Leave out lists you do not use.
+**What to give back:** the JSON, in one code block, with no comments inside it. After the block, write this one line and nothing else: *To play it: copy the whole block, paste it at spankylabs.com/play/make under step 3, and press Play it.* Use double quotes. Leave out lists you do not use.
 
 ## Space
 
