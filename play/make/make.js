@@ -32,7 +32,9 @@
   $('claude').addEventListener('click', () => {
     if (!ready()) return;
     const text = `${ask()}First read ${GUIDE} and follow it exactly. Check every jump against its numbers, and answer with only the JSON. If you cannot open that page, tell me, and I will paste the guide.`;
+    // The guide goes on the clipboard too, for a chat that cannot open web pages.
+    if (guide) navigator.clipboard?.writeText(guide).catch(() => {});
     window.open('https://claude.ai/new?q=' + encodeURIComponent(text), '_blank', 'noopener');
-    say('Opened in a new tab.');
+    say('Opened in a new tab. Press Send there. If Claude says it cannot open the guide, paste: the guide is on your clipboard.');
   });
 })();
