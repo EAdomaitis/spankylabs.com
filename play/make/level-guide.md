@@ -25,7 +25,7 @@ This guide is for an AI that has been asked to make a level for Bipolar, a free 
 - Shoot straight ahead, 20 above his feet, as far as the screen reaches. Stone stops shots, and thin platforms do not matter. Holding the button gives a charged shot, which ends his Ice or Fire State.
 - Dash: a tap is a burst of about 70. Holding it is the sprint. In Ice or Fire State the same button is his ice or fire dash.
 - He is always in one of three states. **Flow** (purple) is where he starts and is the fastest. **Ice**: his dash skates over water, his small shots freeze waterfalls, his charged shot bursts into four pieces that freeze enemies. **Fire**: his dash and shots burn vines, his dash or charged flame burns thorns and ice walls.
-- An ice moth or cold air moves him one step colder. A fire moth, a lantern, a flame or hot air moves him one step hotter. Two steps from Flow kills him, so **never make him take two of the same kind in a row** without a stretch of about 350 to sprint, or a place to fire a charged shot, between them. Flow moths are always safe.
+- An ice moth or cold air moves him one step colder. A fire moth, a lantern, a flame or hot air moves him one step hotter. Two steps from Flow kills him, so **never make him take two of the same kind in a row** without a stretch of about 350 to sprint, or a place to fire a charged shot, between them. Flow moths are always safe: they launch him and change nothing about his state.
 - **Sprinting spends ice and fire.** Tapping dash is free: he keeps his state, and a tapped dash is enough to burn thorns or an ice wall. Holding it uses the state up: about 2 seconds in all, added up over several sprints, and then he is back in Flow. **A charged shot takes all of it at once.** Running, jumping and small shots are free. So give him a new moth or lantern after anything that needs a charged shot of ice or fire, and before the next thing that needs one.
 
 ## The level
@@ -118,10 +118,11 @@ Everything else goes in the list named beside it below. The numbers shown are on
 
 - Lava, water, mist, vine bridges and cracked ice do **not** dig their own hole here. Leave a gap between two floors and put them in it. Lava, mist and water start about 20 below the floors beside them, and vines sit level with them.
 - Anything marked "on a floor" must have a box in `solids` or `platforms` whose top is exactly its y.
-- Water can only be crossed by dashing in Ice State, so put an ice moth just before it. 300 wide is plenty.
+- Water can only be crossed by dashing in Ice State, so put an ice moth just before it. He skates at sprint speed, so 2 seconds of ice cross about 500 at most. Keep each pool to 300 or less, with the ice moth within 200 of its edge, and give him another ice moth before the next pool. Hop off the ground onto the water or run straight onto it: both work, and he can jump from it. If he falls in, he goes back to the last checkpoint.
 - An ice wall stands on its point, about 100 tall and 48 wide. Put stone above it so he cannot jump over, and give him fire first. Any fire dash melts it.
 - One step of heat is Fire State. A lantern never overheats him. With `"full": true` it takes him to Fire even from Ice, so it is the safe choice.
 - Enemies need room: no walls inside their roaming distance.
+- If the player asks for several things in one level, bring them in one at a time, then combine two near the end.
 - Check every jump against the numbers above, from the start to the goal, before you answer.
 
 ## A small level that works

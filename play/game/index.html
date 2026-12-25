@@ -95,6 +95,8 @@ body {
 <meta name='mobile-web-app-capable' content='yes'>
 <meta name='apple-mobile-web-app-capable' content='yes'>
 <meta name='apple-mobile-web-app-title' content='Bipolar'>
+<script src='/vendor/supabase-2.121.0.js'></script>
+<script src='/play/account.js'></script>
 <script>
 // On phones, a tap hides the browser's bars and turns the picture sideways. Browsers only allow it from a tap.
 // iPhones may not allow it at all. There, adding the game to the home screen opens it without bars.
@@ -124,7 +126,7 @@ if (matchMedia('(pointer: coarse)').matches && window === window.top) addEventLi
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":47826732,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":47849648,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

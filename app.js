@@ -4,6 +4,16 @@
   // Never run inside someone else's frame (clickjacking).
   if (window.top !== window.self) { window.top.location = window.self.location.href; return; }
 
+  // Someone signing in from inside the game goes back to it once Google is done. See play/account.js.
+  let wayBack = '';
+  try {
+    const w = JSON.parse(localStorage.getItem('bipolar-signin') || 'null');
+    if (w && Date.now() - w.at < 15 * 60e3 && ['/play/', '/play/game/index.html'].includes(w.to) && /[?&](code|error)=/.test(location.search)) wayBack = w.to;
+    else if (w) localStorage.removeItem('bipolar-signin');
+  } catch {}
+  if (wayBack) document.body.style.visibility = 'hidden';
+  const goBack = isIn => { if (!isIn) localStorage.removeItem('bipolar-signin'); location.replace(wayBack + (isIn ? '?signed=in' : '')); };
+
   // Circuit-board traces around the page, like the video.
   const svg = document.getElementById('circuit');
   function drawCircuit() {
@@ -286,8 +296,9 @@
       const cfg = await (await fetch('config.json', { cache: 'no-store' })).json();
       const fv = safe(cfg.fullVideo); if (fv) { $('full-video').href = fv; $('full-video').hidden = false; }
       sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
-    } catch (e) { render(); return; }
+    } catch (e) { if (wayBack) goBack(false); render(); return; }
     const { data: { session } } = await sb.auth.getSession();
+    if (wayBack) { goBack(!!session); return; }
     await signedIn(session?.user || null);
     sb.auth.onAuthStateChange((_ev, s) => { if ((s?.user?.id || null) !== (me?.id || null)) signedIn(s?.user || null).then(load); });
     load();

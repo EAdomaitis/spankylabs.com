@@ -87,5 +87,24 @@
     $('visits').innerHTML = data.length ? `<tr><th ${td}>Source</th><th ${td}>Homepage</th><th ${td}>Play page</th><th ${td}>Started the game</th></tr>` +
       data.map(r => `<tr><td ${td}>${esc(r.ref)}</td><td ${td}>${r.home}</td><td ${td}>${r.play}</td><td ${td}>${r.game_start}</td></tr>`).join('') : '';
   }
-  load(); loadImps(); loadGame(); loadVisits();
+  async function loadPlay() {
+    const [t, s] = await Promise.all([sb.rpc('admin_play_totals', { p_days: 30 }), sb.rpc('admin_play_styles', { p_days: 90 })]);
+    if (t.error || s.error) { $('pmsg').textContent = 'Could not load: ' + (t.error || s.error).message; return; }
+    const td = 'style="border-bottom:1px solid #555;padding:6px 10px;text-align:left"';
+    const num = n => Number(n).toLocaleString('en-US'), hours = sec => (Number(sec) / 3600).toFixed(1);
+    const table = (id, heads, rows) => $(id).innerHTML = rows.length ? `<tr>${heads.map(h => `<th ${td}>${h}</th>`).join('')}</tr>` + rows.map(r => `<tr>${r.map(c => `<td ${td}>${esc(String(c))}</td>`).join('')}</tr>`).join('') : '';
+    const d = t.data;
+    $('pmsg').textContent = '';
+    table('ptotals', ['', 'All time', 'Last 30 days'], [
+      ['Players with a name', num(d.players), num(d.players_new) + ' new, ' + num(d.players_active) + ' played'],
+      ['Google accounts saving progress', num(d.accounts), ''],
+      ['Runs started', num(d.all.tries), num(d.recent.tries)], ['Runs finished', num(d.all.finishes), num(d.recent.finishes)],
+      ['Falls', num(d.all.falls), num(d.recent.falls)], ['Hours played', hours(d.all.seconds), hours(d.recent.seconds)],
+      ['Levels shared', num(d.levels_shared), ''], ['Times on leaderboards', num(d.times), '']]);
+    table('pstyles', ['Player', 'Style', 'Runs', 'Finished', 'Falls', 'Minutes', 'Levels', 'Days', 'Plays most', 'Shared', 'Last played'],
+      s.data.map(r => [r.name, r.style, num(r.tries), num(r.finishes), num(r.falls), num(r.minutes), r.levels, r.days, `${r.most_tried} (${num(r.most_tries)})`, r.shared, String(r.last_day).slice(0, 10)]));
+    table('plevels', ['Level', 'Runs', 'Finished', 'Finish rate', 'Falls per run', 'Hours'],
+      d.levels.map(r => [r.level, num(r.tries), num(r.finishes), r.tries > 0 ? Math.round(100 * r.finishes / r.tries) + '%' : '', r.tries > 0 ? (r.falls / r.tries).toFixed(1) : '', hours(r.seconds)]));
+  }
+  load(); loadImps(); loadGame(); loadPlay(); loadVisits();
 })();

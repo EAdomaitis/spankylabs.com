@@ -16,6 +16,7 @@
     game += '?level=' + code;
     $('go').textContent = '▶ Play this level';
   }
+  if (new URLSearchParams(location.search).get('signed') === 'in') $('go').textContent = '▶ Keep playing';
   let frame = null;
   // On phones and tablets the game gets the whole screen, on its own page. In the box it would be tiny or cut off.
   const touch = matchMedia('(pointer: coarse)').matches;
