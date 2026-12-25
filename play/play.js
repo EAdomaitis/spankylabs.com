@@ -12,8 +12,11 @@
   if (!game) { $('start').hidden = true; $('soon').hidden = false; return; }
   let frame = null;
   // On phones and tablets the game gets the whole screen, on its own page. In the box it would be tiny or cut off.
-  const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
-  if (touch) $('tip').textContent = 'Hold your phone sideways to play.';
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const page = document.documentElement;
+  // iPhones do not let a page hide the browser's bars, but a game on the home screen opens without them.
+  if (touch) $('tip').textContent = page.requestFullscreen || page.webkitRequestFullscreen ? 'Hold your phone sideways to play.'
+    : 'Hold your phone sideways to play. For full screen on iPhone: start the game, tap Share, then Add to Home Screen, and open it from there.';
   $('go').addEventListener('click', () => {
     if (touch) {
       window.slTrack && window.slTrack('game_start');

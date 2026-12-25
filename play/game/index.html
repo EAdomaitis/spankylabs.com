@@ -92,7 +92,20 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
+<meta name='mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-title' content='Bipolar'>
+<script>
+// On phones, a tap hides the browser's bars and turns the picture sideways. Browsers only allow it from a tap.
+// iPhones may not allow it at all. There, adding the game to the home screen opens it without bars.
+if (matchMedia('(pointer: coarse)').matches && window === window.top) addEventListener('touchend', () => {
+	const page = document.documentElement;
+	const ask = page.requestFullscreen || page.webkitRequestFullscreen;
+	if (!ask || document.fullscreenElement || document.webkitFullscreenElement || navigator.standalone) return;
+	Promise.resolve(ask.call(page, { navigationUI: 'hide' }))
+		.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {});
+}, { capture: true, passive: true });
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
