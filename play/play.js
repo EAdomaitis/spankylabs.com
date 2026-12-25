@@ -10,6 +10,12 @@
     if (typeof cfg.game === 'string' && /^\/[a-zA-Z0-9_\/.-]+$/.test(cfg.game) && !cfg.game.includes('..')) game = cfg.game;
   } catch {}
   if (!game) { $('start').hidden = true; $('soon').hidden = false; return; }
+  // A shared level opens by itself: /play/?level=K7M4XQP2D
+  const code = (new URLSearchParams(location.search).get('level') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (/^[2-9A-HJKLMNP-Z]{9}$/.test(code)) {
+    game += '?level=' + code;
+    $('go').textContent = '▶ Play this level';
+  }
   let frame = null;
   // On phones and tablets the game gets the whole screen, on its own page. In the box it would be tiny or cut off.
   const touch = matchMedia('(pointer: coarse)').matches;

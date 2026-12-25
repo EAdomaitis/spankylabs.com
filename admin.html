@@ -17,6 +17,7 @@
   button{font:700 15px system-ui;padding:8px 14px;margin-right:8px;cursor:pointer;border:0;background:#fff;color:#000}
   button.warn{background:#f55;color:#000}
   a{color:#fff}
+  input{font:inherit;background:#111;color:#fff;border:2px solid #777;padding:7px 10px;margin:0 8px 8px 0}
 </style>
 </head>
 <body>
@@ -28,6 +29,21 @@
   <h2 style="margin-top:32px">Reported improvement suggestions</h2>
   <p id="imsg">Loading…</p>
   <div id="iqueue"></div>
+  <h2 style="margin-top:32px">Bipolar: reported levels and names</h2>
+  <p id="gmsg">Loading…</p>
+  <div id="gqueue"></div>
+  <div class="card">
+    <b>Rename a player</b>
+    <p class="meta">Also how a player gets a name kept for the game's makers, such as SPANKYMCCRACKEN.</p>
+    <input id="gfrom" placeholder="Name now" aria-label="Name now"> <input id="gto" placeholder="New name" aria-label="New name">
+    <button data-gact="rename">Rename</button>
+  </div>
+  <div class="card">
+    <b>Remove a time</b>
+    <p class="meta">The board is a level's id such as first_steps, a shared level's 9 letter code, world:ember, or game.</p>
+    <input id="gwho" placeholder="Player" aria-label="Player"> <input id="gboard" placeholder="Board" aria-label="Board">
+    <button class="warn" data-gact="remove">Remove</button>
+  </div>
   <h2 style="margin-top:32px">Visits by source, last 30 days</h2>
   <p class="meta">One count per browser session. Source comes from links like spankylabs.com/?ref=tiktok and is remembered for 30 days.</p>
   <p id="vmsg">Loading…</p>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://auth.spankylabs.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Make a Bipolar level with AI · SpankyLabs</title>
+<meta name="description" content="Describe a level in your own words, let your AI build it, beat it, and share it with a short code.">
+<meta property="og:title" content="Make a Bipolar level with AI">
+<meta property="og:description" content="Describe a level in your own words, let your AI build it, beat it, and share it with a short code.">
+<meta property="og:image" content="https://spankylabs.com/media/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/logo-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff;--acc:#a970ff;--acc-l:#c9a8ff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#000;color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc-l)}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0 0 .35em}
+h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(28px,3.6vw,40px)}
+p{margin:0 0 1em;max-width:62ch}
+nav{border-bottom:3px solid var(--ink);position:sticky;top:0;background:#000;z-index:5}
+nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:12px max(5vw,16px)}
+nav .brand{display:flex;align-items:center;gap:10px;font-family:Anton,Impact,sans-serif;font-size:24px;color:var(--ink);text-decoration:none}
+nav .brand img{width:34px;height:34px}
+nav a{color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.cut{--c:18px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.cta{display:inline-block;background:var(--acc);color:#000;font-weight:700;text-decoration:none;padding:14px 26px;font-size:18px;border:0;cursor:pointer;font-family:inherit}
+.cta:hover{background:var(--acc-l)}
+.cta.alt{background:var(--ink)}
+.stage{position:relative;aspect-ratio:16/9;width:100%;border:3px solid var(--ink);background:#000 center/cover no-repeat;display:grid;place-items:end center;padding-bottom:4%}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+.stage .start{display:grid;gap:12px;justify-items:center;text-align:center;padding:20px;background:rgba(0,0,0,.78);box-shadow:0 0 0 10px rgba(0,0,0,.78)}
+.stage .start small{color:#cfcfcf;font-size:14px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.bar small{color:#aaa}
+.why{border:3px solid var(--ink);padding:22px;margin-top:28px;display:grid;gap:6px}
+.why .go{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+footer{color:#aaa;font-size:14px}
+footer a{color:inherit}
+
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:34px}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px}
+ol.steps>li::before{content:counter(s);font:400 52px/1 Anton,Impact,sans-serif;color:var(--acc)}
+textarea{width:100%;min-height:120px;background:#0d0d0d;color:var(--ink);border:3px solid var(--ink);padding:14px;font:inherit;resize:vertical}
+textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc-l);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.said{min-height:1.6em;color:var(--acc-l);margin:0}
+.ideas{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.ideas button{background:none;border:2px solid #777;color:var(--ink);font:inherit;font-size:15px;padding:6px 12px;cursor:pointer;text-align:left}
+.ideas button:hover{border-color:var(--acc-l)}
+@media(max-width:560px){ol.steps>li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="/"><img src="/logo-64.png" alt="" width="34" height="34">SpankyLabs</a><a href="/play/">Play Bipolar</a></div></nav>
+<main class="band"><div class="wrap">
+  <h1>Make a level with AI</h1>
+  <p>Describe a level in your own words. Your AI writes it, you beat it, and everyone gets to try. It works with Claude, or any other AI you can chat with. Nothing to install.</p>
+  <ol class="steps">
+    <li><div>
+      <h2><label for="idea">Describe your level</label></h2>
+      <p>Say how it should feel, what is in it, and how hard it is.</p>
+      <div class="ideas" id="ideas">
+        <button type="button">A fast jungle level where I never have to stop, with moths over a huge gap at the end</button>
+        <button type="button">A one-room puzzle with two mirrors and one gate</button>
+        <button type="button">A brutal ice level with water, drones and only one checkpoint</button>
+      </div>
+      <textarea id="idea" maxlength="1500" placeholder="A volcano level where I steal fire from a lantern and burn my way out"></textarea>
+    </div></li>
+    <li><div>
+      <h2>Give it to your AI</h2>
+      <p>The copy button takes your words and the whole level guide, so it works in any chat. The Claude button opens a new chat with your words and a link to the guide.</p>
+      <div class="row"><button class="cta cut" id="copy" type="button">Copy it all</button><button class="cta cut alt" id="claude" type="button">Open in Claude</button></div>
+      <p class="said" id="said" role="status"></p>
+    </div></li>
+    <li><div>
+      <h2>Put it in the game</h2>
+      <p>Copy what the AI wrote. In <a href="/play/">Bipolar</a>, pick Build, then Add a level from a code, and paste it. If a jump is impossible or something looks off, change it in the editor, or tell your AI what went wrong and paste the new one.</p>
+    </div></li>
+    <li><div>
+      <h2>Beat it, then share it</h2>
+      <p>A level can only be shared once you have beaten it, so every shared level is possible. Pick Share it for a short code and a link, with buttons for X, Reddit, Facebook and WhatsApp.</p>
+    </div></li>
+  </ol>
+  <section class="why">
+    <h2>For the curious</h2>
+    <p>A level is plain text: a list of floors, moths, mirrors and drones with their places. It can never contain or run code. <a href="level-guide.md">Read the guide your AI gets</a>.</p>
+  </section>
+</div></main>
+<footer class="band"><div class="wrap">© 2026 SpankyLabs · <a href="/terms.html">Terms and Rules</a> · <a href="/privacy.html">Privacy</a></div></footer>
+<script src="make.js"></script>
+</body>
+</html>

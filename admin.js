@@ -50,6 +50,35 @@
     if (error) { alert('Did not save: ' + error.message); b.disabled = false; return; }
     loadImps();
   });
+  // Bipolar's shared levels and player names.
+  async function loadGame() {
+    const { data, error } = await sb.rpc('admin_game_queue');
+    if (error) { $('gmsg').textContent = 'Could not load: ' + error.message; return; }
+    $('gmsg').textContent = data.length ? `${data.length} reported level(s) or name(s).` : 'No reports.';
+    $('gqueue').innerHTML = data.map(r => `<div class="card${r.hidden ? ' hid' : ''}" data-kind="${esc(r.kind)}" data-target="${esc(r.target)}">
+      <b>${r.kind === 'level' ? 'Level ' : 'Name '}${esc(r.target)}</b> <span class="meta">${esc(r.about)} · ${Number(r.reports)} report(s)${r.hidden ? ' · HIDDEN' : ''}</span>
+      ${r.kind === 'level' ? `<p><a href="/play/?level=${encodeURIComponent(r.target)}" target="_blank" rel="noopener">Play it</a></p>` : ''}
+      <button class="warn" data-ghide="1">Hide</button><button data-ghide="0">Keep it up</button></div>`).join('');
+  }
+  $('gqueue').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-ghide]'); if (!b) return;
+    const c = b.closest('.card');
+    b.disabled = true;
+    const { error } = await sb.rpc('admin_game_hide', { p_kind: c.dataset.kind, p_target: c.dataset.target, p_hidden: b.dataset.ghide === '1' });
+    if (error) { alert('Did not save: ' + error.message); b.disabled = false; return; }
+    loadGame();
+  });
+  document.querySelectorAll('button[data-gact]').forEach(b => b.addEventListener('click', async () => {
+    const isRename = b.dataset.gact === 'rename';
+    const one = $(isRename ? 'gfrom' : 'gwho'), two = $(isRename ? 'gto' : 'gboard');
+    if (!one.value.trim() || !two.value.trim()) return;
+    b.disabled = true;
+    const { error } = isRename ? await sb.rpc('admin_game_rename', { p_from: one.value, p_to: two.value })
+      : await sb.rpc('admin_game_remove_time', { p_name: one.value, p_level: two.value });
+    b.disabled = false;
+    $('gmsg').textContent = error ? 'Did not work: ' + error.message : isRename ? 'Renamed.' : 'Time removed.';
+    if (!error) { one.value = ''; two.value = ''; }
+  }));
   async function loadVisits() {
     const { data, error } = await sb.rpc('admin_visits', { p_days: 30 });
     if (error) { $('vmsg').textContent = 'Could not load: ' + error.message; return; }
@@ -58,5 +87,5 @@
     $('visits').innerHTML = data.length ? `<tr><th ${td}>Source</th><th ${td}>Homepage</th><th ${td}>Play page</th><th ${td}>Started the game</th></tr>` +
       data.map(r => `<tr><td ${td}>${esc(r.ref)}</td><td ${td}>${r.home}</td><td ${td}>${r.play}</td><td ${td}>${r.game_start}</td></tr>`).join('') : '';
   }
-  load(); loadImps(); loadVisits();
+  load(); loadImps(); loadGame(); loadVisits();
 })();
