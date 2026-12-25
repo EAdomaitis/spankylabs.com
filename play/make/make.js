@@ -2,7 +2,6 @@
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
-  const GUIDE = 'https://spankylabs.com/play/make/level-guide.md';
   const say = text => { $('said').textContent = text; };
   const idea = () => $('idea').value.trim();
   const ask = () => `Make me a level for the game Bipolar. This is what I want:\n\n${idea()}\n\n`;
@@ -21,20 +20,22 @@
     $('idea').focus();
     return false;
   };
+  const whole = () => `${ask()}Follow this guide exactly, check every jump against its numbers, and answer with only the JSON.\n\n${guide}`;
+  const copied = async () => {
+    if (!ready()) return false;
+    if (!guide) { say('The guide did not load. Reload the page and try again.'); return false; }
+    try { await navigator.clipboard.writeText(whole()); return true; }
+    catch { say('Your browser did not allow copying. Allow it for this page, then try again.'); return false; }
+  };
   $('copy').addEventListener('click', async () => {
-    if (!ready()) return;
-    if (!guide) { say('The guide did not load. Reload the page and try again.'); return; }
-    try {
-      await navigator.clipboard.writeText(`${ask()}Follow this guide exactly, check every jump against its numbers, and answer with only the JSON.\n\n${guide}`);
-      say('Copied. Paste it into a chat with your AI.');
-    } catch { say('Your browser did not allow copying. Try Open in Claude.'); }
+    if (await copied()) say('Copied. Paste it into a chat with your AI, then send it.');
   });
-  $('claude').addEventListener('click', () => {
-    if (!ready()) return;
-    const text = `${ask()}First read ${GUIDE} and follow it exactly. Check every jump against its numbers, and answer with only the JSON. If you cannot open that page, tell me, and I will paste the guide.`;
-    // The guide goes on the clipboard too, for a chat that cannot open web pages.
-    if (guide) navigator.clipboard?.writeText(guide).catch(() => {});
-    window.open('https://claude.ai/new?q=' + encodeURIComponent(text), '_blank', 'noopener');
-    say('Opened in a new tab. Press Send there. If Claude says it cannot open the guide, paste: the guide is on your clipboard.');
+  // Claude does not always open links it is given, so the guide is pasted in, never linked.
+  $('claude').addEventListener('click', async () => {
+    if (!await copied()) return;
+    const keys = matchMedia('(pointer: coarse)').matches ? 'hold here and pick Paste' : /Mac/.test(navigator.platform) ? 'press Cmd+V' : 'press Ctrl+V';
+    const tab = window.open('https://claude.ai/new?q=' + encodeURIComponent(`(Now ${keys} to paste your level request and the guide, then press Send.)\n\n`), '_blank');
+    if (tab) tab.opener = null;
+    say(tab ? 'Copied. In the Claude tab, paste, then press Send.' : 'Copied. Open claude.ai yourself, paste, then press Send.');
   });
 })();
